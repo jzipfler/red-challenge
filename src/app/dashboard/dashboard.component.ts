@@ -1,7 +1,8 @@
+import { AsyncPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
-import { BehaviorSubject, Observable, of } from 'rxjs';
-import { catchError, map, shareReplay, startWith, switchMap, tap } from 'rxjs/operators';
+import { MatDialog } from '@angular/material/dialog';
 import { SiteTitleService } from '@red-probeaufgabe/core';
+import { FhirUtilService, SearchFacadeService } from '@red-probeaufgabe/search';
 import {
   FhirSearchFn,
   IFhirPatient,
@@ -10,14 +11,13 @@ import {
   ISearchFormData,
 } from '@red-probeaufgabe/types';
 import { IUnicornTableColumn } from '@red-probeaufgabe/ui';
-import { FhirUtilService, SearchFacadeService } from '@red-probeaufgabe/search';
+import { PatientMock } from 'app/mocks';
+import { DetailDialogComponent } from 'app/ui/detail-dialog/detail-dialog.component';
+import { BehaviorSubject, Observable, of } from 'rxjs';
+import { catchError, map, shareReplay, startWith, switchMap, tap } from 'rxjs/operators';
 import { GridContainerComponent } from '../ui/grid-container/grid-container.component';
 import { SearchFormComponent } from '../ui/search-form/search-form.component';
 import { UnicornTableComponent } from '../ui/unicorn-table/unicorn-table.component';
-import { AsyncPipe } from '@angular/common';
-import { PatientMock } from 'app/mocks';
-import { Router } from '@angular/router';
-import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-dashboard',
@@ -28,6 +28,8 @@ import { MatDialog } from '@angular/material/dialog';
 export class DashboardComponent {
   private siteTitleService = inject(SiteTitleService);
   private searchFacade = inject(SearchFacadeService);
+  private fhirUtilService = inject(FhirUtilService);
+  private dialog = inject(MatDialog);
 
   // Init unicorn columns to display
   columns: Set<IUnicornTableColumn> = new Set<IUnicornTableColumn>([
@@ -79,7 +81,9 @@ export class DashboardComponent {
   }
 
   onRowSelect(selectedRow: IFhirPatient | IFhirPractitioner): void {
-    console.info(selectedRow);
+    // Flatten the raw FHIR name/address objects into display strings before showing them.
+    const data = this.fhirUtilService.prepareData(selectedRow);
+    this.dialog.open(DetailDialogComponent, { data, panelClass: 'dialog-responsive', autoFocus: false });
   }
 
   private handleError(): Observable<IFhirSearchResponse<IFhirPatient | IFhirPractitioner>> {
