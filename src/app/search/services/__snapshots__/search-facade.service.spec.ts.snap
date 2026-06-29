@@ -1,0 +1,177 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`SearchFacadeService should find patients 1`] = `
+{
+  "active": true,
+  "address": [
+    {
+      "city": "Saarbrücken",
+      "country": "DE",
+      "line": [
+        "Musterstraße 1",
+      ],
+      "postalCode": "66111",
+      "use": "home",
+    },
+  ],
+  "birthDate": "1985-04-12",
+  "communication": [
+    {
+      "language": [
+        {
+          "coding": {
+            "code": "de",
+            "display": "German",
+            "system": "urn:ietf:bcp:47",
+          },
+          "text": "German",
+        },
+      ],
+      "preferred": true,
+    },
+  ],
+  "extension": [],
+  "gender": "male",
+  "id": "12345",
+  "identifier": [
+    {
+      "system": "http://hospital.example.org/mrn",
+      "use": "usual",
+      "value": "MRN-123456",
+    },
+    {
+      "system": "http://hl7.org/fhir/sid/us-ssn",
+      "use": "official",
+      "value": "999-99-1234",
+    },
+  ],
+  "maritalStatus": {
+    "coding": {
+      "code": "M",
+      "display": "Married",
+      "system": "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus",
+    },
+    "text": "Married",
+  },
+  "meta": {
+    "lastUpdated": "2025-06-15T10:30:00Z",
+    "security": [],
+    "versionId": "1",
+  },
+  "name": [
+    {
+      "family": "Mustermann",
+      "given": [
+        "Max",
+      ],
+      "use": "official",
+    },
+  ],
+  "resourceType": "Patient",
+  "telecom": [
+    {
+      "system": "phone",
+      "use": "home",
+      "value": "+49-681-123456",
+    },
+    {
+      "system": "email",
+      "use": "home",
+      "value": "max.mustermann@example.com",
+    },
+  ],
+  "text": {
+    "div": "<div xmlns="http://www.w3.org/1999/xhtml">Max Mustermann</div>",
+    "text": "Max Mustermann",
+  },
+}
+`;
+
+exports[`SearchFacadeService should find practitioners 1`] = `
+{
+  "active": true,
+  "address": [
+    {
+      "city": "Saarbrücken",
+      "country": "DE",
+      "line": [
+        "Klinikstraße 5",
+      ],
+      "postalCode": "66119",
+      "use": "work",
+    },
+  ],
+  "birthDate": "1978-09-23",
+  "communication": [
+    {
+      "coding": {
+        "code": "de",
+        "display": "German",
+        "system": "urn:ietf:bcp:47",
+      },
+      "text": "German",
+    },
+  ],
+  "extension": [],
+  "gender": "female",
+  "id": "67890",
+  "identifier": [
+    {
+      "system": "http://hospital.example.org/practitioners",
+      "use": "official",
+      "value": "DOC-67890",
+    },
+  ],
+  "meta": {
+    "lastUpdated": "2025-06-15T10:30:00Z",
+    "security": [],
+    "versionId": "1",
+  },
+  "name": [
+    {
+      "family": "Musterfrau",
+      "given": [
+        "Erika",
+      ],
+      "prefix": [
+        "Dr. med.",
+      ],
+      "use": "official",
+    },
+  ],
+  "qualification": {
+    "code": {
+      "coding": {
+        "code": "MD",
+        "display": "Doctor of Medicine",
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0360",
+      },
+      "text": "Doctor of Medicine",
+    },
+    "identifier": [
+      {
+        "system": "http://example.org/UniversityIdentifier",
+        "value": "MD-2003-456",
+      },
+    ],
+    "issuer": "Universität des Saarlandes",
+  },
+  "resourceType": "Practitioner",
+  "telecom": [
+    {
+      "system": "phone",
+      "use": "work",
+      "value": "+49-681-654321",
+    },
+    {
+      "system": "email",
+      "use": "work",
+      "value": "erika.musterfrau@example.com",
+    },
+  ],
+  "text": {
+    "div": "<div xmlns="http://www.w3.org/1999/xhtml">Dr. Erika Musterfrau</div>",
+    "text": "Dr. Erika Musterfrau",
+  },
+}
+`;

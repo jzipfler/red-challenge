@@ -3,6 +3,9 @@ import { SearchFacadeService } from './search-facade.service';
 import { describe, test, beforeEach, expect, jest, afterEach } from '@jest/globals';
 import { PatientSearchService } from './patient-search.service';
 import { PractitionerSearchService } from './practitioner-search.service';
+import { PatientMock, PractitionerMock } from '@red-probeaufgabe/mocks';
+import { of } from 'rxjs';
+import { FhirSearchFn } from '@red-probeaufgabe/types';
 
 /**
  * Optionale Zusatzaufgabe
@@ -34,9 +37,27 @@ describe('SearchFacadeService', () => {
     expect(service).toBeInstanceOf(SearchFacadeService);
   });
 
-  test('should find patients', () => {});
+  test('should find patients', (done) => {
+    patientSearchServiceMock.search.mockReturnValue(of(PatientMock));
 
-  test('should find practitioners', () => {});
+    service.search(FhirSearchFn.SearchPatients, 'ein Query-String').subscribe((res) => {
+      expect(patientSearchServiceMock.search).toHaveBeenCalledWith('ein Query-String');
+      expect(practitionerSearchServiceMock.search).not.toHaveBeenCalled();
+      expect(res).toMatchSnapshot();
+      done();
+    });
+  });
+
+  test('should find practitioners', (done) => {
+    practitionerSearchServiceMock.search.mockReturnValue(of(PractitionerMock));
+
+    service.search(FhirSearchFn.SearchPractitioners, 'ein Query-String').subscribe((res) => {
+      expect(practitionerSearchServiceMock.search).toHaveBeenCalledWith('ein Query-String');
+      expect(patientSearchServiceMock.search).not.toHaveBeenCalled();
+      expect(res).toMatchSnapshot();
+      done();
+    });
+  });
 
   test('should find both', () => {});
 
