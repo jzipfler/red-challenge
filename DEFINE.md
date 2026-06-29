@@ -38,14 +38,20 @@ Welche Fragen würdest du stellen, bevor du mit der Implementierung beginnst?
    - Stehen die gewünschten Details bereits durch die API zur Verfügung oder müssen diese Details von uns angereichert werden?
 
 1. Sollen immer nur die Detials eines Ergebnisses sichtbar sein, oder sollen (evtl. später) mehrere Details sichtbar sein?
+
    - Hat ggf. Auswirkung auf die Darstellung, falls Daten verlgichen werden sollen?
+
+1. Wie soll das Sprungverhalten zwischen Ergebnisliste und Details sein?
 
 ## Akzeptanzkriterien
 
 Formuliere 3-5 Akzeptanzkriterien für die beschriebene Suchfunktion.
 
-1.
-2.
-3.
-4.
-5.
+1. Dem Nutzer soll eine Suchseite für Ärzte und Patienten zur Verfügung gestellt werden die in Form einer Liste dargestellt werden sollen.
+2. Der Nutzer soll die Ergebnisse der Suche per Freitext und Typenfilter einschränken können.
+   1. Typenfilter kann unterscheiden zwischen `Alle`, `Patienten` und `Ärzte`.
+3. Es werden immer alle verfügbaren Einträge angezeigt.
+4. Der Nutzer kann für einen bestimmten Listeneintrag die Detals zu diesem Eintrag anschauen.
+   1. Für `Patienten` wird `X` angezeigt.
+   2. Für `Ärzte` wird `Y` angezeigt.
+5. (Optional) Der Nutzer soll beim zurückspringen zur Suche wieder an der Anzeigeposition landen aus der er herausgesprungen ist.
