@@ -1,1 +1,17 @@
-<!-- implement search form here -->
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div class="search-input">
+    <label for="freitext">Suchtext</label>
+    <input id="freitext" class="search-input" type="text" formControlName="freitext" />
+  </div>
+  <div class="select-input">
+    <label for="art">Art</label>
+    <select class="select-input" id="art" formControlName="art">
+      <option [value]="searchFn.SearchAll">Alle (Patienten + Ärzte)</option>
+      <option [value]="searchFn.SearchPatients">Nur Patienten</option>
+      <option [value]="searchFn.SearchPractitioners">Nur Ärzte</option>
+    </select>
+  </div>
+  <div>
+    <button type="submit">Suchen</button>
+  </div>
+</form>
