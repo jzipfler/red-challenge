@@ -4,9 +4,9 @@
 
     <app-unicorn-table
       [columns]="columns"
-      [entries]="entries$ | async"
+      [entries]="(entries$ | async) ?? []"
       [isLoading]="isLoading"
-      [totalLength]="totalLength$ | async"
+      [totalLength]="(totalLength$ | async) ?? 0"
     ></app-unicorn-table>
   </div>
 </app-grid-container>
