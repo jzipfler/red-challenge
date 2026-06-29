@@ -15,6 +15,7 @@ import { GridContainerComponent } from '../ui/grid-container/grid-container.comp
 import { SearchFormComponent } from '../ui/search-form/search-form.component';
 import { UnicornTableComponent } from '../ui/unicorn-table/unicorn-table.component';
 import { AsyncPipe } from '@angular/common';
+import { PatientMock } from 'app/mocks';
 
 @Component({
   selector: 'app-dashboard',
@@ -76,6 +77,6 @@ export class DashboardComponent {
   }
 
   private handleError(): Observable<IFhirSearchResponse<IFhirPatient | IFhirPractitioner>> {
-    return of({ entry: [], total: 0 });
+    return of({ entry: [PatientMock], total: 1 });
   }
 }

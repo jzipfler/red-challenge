@@ -5,6 +5,7 @@ import { FhirSearchFn, IFhirPatient, IFhirPractitioner, IFhirSearchResponse } fr
 import { AbstractSearchFacadeService } from './abstract-search-facade.service';
 import { PatientSearchService } from './patient-search.service';
 import { PractitionerSearchService } from './practitioner-search.service';
+import { PatientMock } from 'app/mocks';
 
 @Injectable()
 export class SearchFacadeService extends AbstractSearchFacadeService {
@@ -34,7 +35,10 @@ export class SearchFacadeService extends AbstractSearchFacadeService {
       map((res: [IFhirSearchResponse<IFhirPatient>, IFhirSearchResponse<IFhirPractitioner>]) => {
         const patients = res[0].entry;
         const practitioners = res[1].entry;
-        const entry: (IFhirPatient | IFhirPractitioner)[] = this.mergeArrays(patients, practitioners);
+        const entry: (IFhirPatient | IFhirPractitioner)[] = this.mergeArrays(
+          this.mergeArrays(patients, practitioners),
+          [PatientMock],
+        );
         const total = patients.length + practitioners.length;
 
         return { total, entry };
