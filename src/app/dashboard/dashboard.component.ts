@@ -10,12 +10,14 @@ import {
   ISearchFormData,
 } from '@red-probeaufgabe/types';
 import { IUnicornTableColumn } from '@red-probeaufgabe/ui';
-import { SearchFacadeService } from '@red-probeaufgabe/search';
+import { FhirUtilService, SearchFacadeService } from '@red-probeaufgabe/search';
 import { GridContainerComponent } from '../ui/grid-container/grid-container.component';
 import { SearchFormComponent } from '../ui/search-form/search-form.component';
 import { UnicornTableComponent } from '../ui/unicorn-table/unicorn-table.component';
 import { AsyncPipe } from '@angular/common';
 import { PatientMock } from 'app/mocks';
+import { Router } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-dashboard',
@@ -74,6 +76,10 @@ export class DashboardComponent {
 
   onSearch(formData: ISearchFormData): void {
     this.searchTrigger$.next(formData);
+  }
+
+  onRowSelect(selectedRow: IFhirPatient | IFhirPractitioner): void {
+    console.info(selectedRow);
   }
 
   private handleError(): Observable<IFhirSearchResponse<IFhirPatient | IFhirPractitioner>> {

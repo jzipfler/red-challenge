@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, output, ViewChild } from '@angular/core';
 import { MatPaginator } from '@angular/material/paginator';
 import {
   MatTableDataSource,
@@ -50,6 +50,8 @@ export class UnicornTableComponent implements OnInit {
   set entries(value: Array<IFhirPatient | IFhirPractitioner>) {
     this.dataSource.data = value;
   }
+
+  rowSelect = output<IFhirPatient | IFhirPractitioner>();
 
   ngOnInit() {
     this.dataSource.paginator = this.paginator;
