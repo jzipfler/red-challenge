@@ -4,7 +4,7 @@ import { catchError, map, shareReplay, startWith, tap } from 'rxjs/operators';
 import { SiteTitleService } from '@red-probeaufgabe/core';
 import { FhirSearchFn, IFhirPatient, IFhirPractitioner, IFhirSearchResponse } from '@red-probeaufgabe/types';
 import { IUnicornTableColumn } from '@red-probeaufgabe/ui';
-import { AbstractSearchFacadeService } from '@red-probeaufgabe/search';
+import { SearchFacadeService } from '@red-probeaufgabe/search';
 import { GridContainerComponent } from '../ui/grid-container/grid-container.component';
 import { SearchFormComponent } from '../ui/search-form/search-form.component';
 import { UnicornTableComponent } from '../ui/unicorn-table/unicorn-table.component';
@@ -18,7 +18,7 @@ import { AsyncPipe } from '@angular/common';
 })
 export class DashboardComponent {
   private siteTitleService = inject(SiteTitleService);
-  private searchFacade = inject(AbstractSearchFacadeService);
+  private searchFacade = inject(SearchFacadeService);
 
   // Init unicorn columns to display
   columns: Set<IUnicornTableColumn> = new Set<IUnicornTableColumn>([
