@@ -13,7 +13,7 @@ const serverUrls = [
 
 export abstract class AbstractBaseFhirSearchService<T extends IFhirResource> {
   protected static readonly defaultMimeType = '_format=application/fhir+json';
-  protected static readonly baseUrl = serverUrls[0];
+  protected static readonly baseUrl = serverUrls[1];
 
   abstract search(query: string): Observable<IFhirSearchResponse<T>>;
 
