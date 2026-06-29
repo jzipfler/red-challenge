@@ -34,12 +34,12 @@ export class FhirUtilService {
    * @param data
    */
   prepareData(data: IFhirPatient | IFhirPractitioner): IPreparedIFhirPatient | IPreparedIFhirPractitioner {
-    const address = data.address?.map((resourceAddress: IFhirResourceAddress) =>
-      FhirUtilService.getFhirAddressRepresentation(resourceAddress),
-    );
-    const name = data.name?.map((humanName: IFhirResourceHumanName) =>
-      FhirUtilService.getFhirNameRepresentation(humanName),
-    );
+    const address =
+      data.address?.map((resourceAddress: IFhirResourceAddress) =>
+        FhirUtilService.getFhirAddressRepresentation(resourceAddress),
+      ) ?? [];
+    const name =
+      data.name?.map((humanName: IFhirResourceHumanName) => FhirUtilService.getFhirNameRepresentation(humanName)) ?? [];
 
     return { ...data, address, name };
   }
