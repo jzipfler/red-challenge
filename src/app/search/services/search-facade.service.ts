@@ -5,7 +5,7 @@ import { FhirSearchFn, IFhirPatient, IFhirPractitioner, IFhirSearchResponse } fr
 import { AbstractSearchFacadeService } from './abstract-search-facade.service';
 import { PatientSearchService } from './patient-search.service';
 import { PractitionerSearchService } from './practitioner-search.service';
-import { PatientMock } from 'app/mocks';
+import { PatientMock } from './../../../app/mocks';
 
 @Injectable()
 export class SearchFacadeService extends AbstractSearchFacadeService {
