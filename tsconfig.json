@@ -14,6 +14,7 @@
     "typeRoots": ["node_modules/@types"],
     "module": "es2020",
     "paths": {
+      "@red-probeaufgabe/mocks": ["app/mocks.ts"],
       "@red-probeaufgabe/types": ["app/types/index.ts"],
       "@red-probeaufgabe/ui": ["app/ui/index.ts"],
       "@red-probeaufgabe/core": ["app/core/index.ts"],
