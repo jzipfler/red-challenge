@@ -1,17 +1,38 @@
 import { TestBed } from '@angular/core/testing';
+import { SearchFacadeService } from './search-facade.service';
+import { describe, test, beforeEach, expect, jest, afterEach } from '@jest/globals';
+import { PatientSearchService } from './patient-search.service';
+import { PractitionerSearchService } from './practitioner-search.service';
 
 /**
  * Optionale Zusatzaufgabe
  */
 describe('SearchFacadeService', () => {
+  let service: SearchFacadeService;
+  let patientSearchServiceMock = { search: jest.fn(), findById: jest.fn() };
+  let practitionerSearchServiceMock = { search: jest.fn(), findById: jest.fn() };
+
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      imports: [],
-      providers: [],
+      providers: [
+        // Bind the abstract token to the impl, exactly like SearchModule does in the app.
+        SearchFacadeService,
+        { provide: PatientSearchService, useValue: patientSearchServiceMock },
+        { provide: PractitionerSearchService, useValue: practitionerSearchServiceMock },
+      ],
     });
+
+    service = TestBed.inject(SearchFacadeService);
   });
-  /* eslint-disable no-empty, @typescript-eslint/no-empty-function */
-  test('should init', () => {});
+
+  afterEach(() => {
+    jest.clearAllMocks();
+  });
+
+  test('should init', () => {
+    expect(service).toBeTruthy();
+    expect(service).toBeInstanceOf(SearchFacadeService);
+  });
 
   test('should find patients', () => {});
 
@@ -19,5 +40,19 @@ describe('SearchFacadeService', () => {
 
   test('should find both', () => {});
 
-  test('merge arrays', () => {});
+  test.each`
+    first        | second          | result
+    ${[]}        | ${[]}           | ${[]}
+    ${[1, 2, 3]} | ${[]}           | ${[1, 2, 3]}
+    ${[]}        | ${[1, 2, 3]}    | ${[1, 2, 3]}
+    ${[1, 2, 3]} | ${[10, 11, 12]} | ${[1, 10, 2, 11, 3, 12]}
+    ${[1]}       | ${[10, 11, 12]} | ${[1, 10, 11, 12]}
+    ${[1, 2, 3]} | ${[10]}         | ${[1, 10, 2, 3]}
+  `('merge arrays $first with $second', ({ first, second, result }) => {
+    const mergeArrays = (
+      service as unknown as { mergeArrays: (a: unknown[], b: unknown[]) => unknown[] }
+    ).mergeArrays.bind(service);
+
+    expect(mergeArrays(first, second)).toEqual(result);
+  });
 });
