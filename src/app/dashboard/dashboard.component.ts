@@ -1,8 +1,14 @@
 import { Component, inject } from '@angular/core';
-import { Observable, of } from 'rxjs';
-import { catchError, map, shareReplay, startWith, tap } from 'rxjs/operators';
+import { BehaviorSubject, Observable, of } from 'rxjs';
+import { catchError, map, shareReplay, startWith, switchMap, tap } from 'rxjs/operators';
 import { SiteTitleService } from '@red-probeaufgabe/core';
-import { FhirSearchFn, IFhirPatient, IFhirPractitioner, IFhirSearchResponse } from '@red-probeaufgabe/types';
+import {
+  FhirSearchFn,
+  IFhirPatient,
+  IFhirPractitioner,
+  IFhirSearchResponse,
+  ISearchFormData,
+} from '@red-probeaufgabe/types';
 import { IUnicornTableColumn } from '@red-probeaufgabe/ui';
 import { SearchFacadeService } from '@red-probeaufgabe/search';
 import { GridContainerComponent } from '../ui/grid-container/grid-container.component';
@@ -30,31 +36,43 @@ export class DashboardComponent {
   ]);
   isLoading = true;
 
+  private readonly searchTrigger$ = new BehaviorSubject<ISearchFormData>({
+    searchText: '',
+    searchFuncSelect: FhirSearchFn.SearchAll,
+  });
+
   /*
    * Implement search on keyword or fhirSearchFn change
    **/
-  search$: Observable<IFhirSearchResponse<IFhirPatient | IFhirPractitioner>> = this.searchFacade
-    .search(FhirSearchFn.SearchAll, '')
-    .pipe(
-      catchError(this.handleError),
-      tap(() => {
-        this.isLoading = false;
-      }),
-      shareReplay(),
-    );
+  search$: Observable<IFhirSearchResponse<IFhirPatient | IFhirPractitioner>> = this.searchTrigger$.pipe(
+    tap(() => {
+      this.isLoading = true;
+    }),
+    switchMap(({ searchFuncSelect, searchText }) =>
+      this.searchFacade.search(searchFuncSelect, searchText).pipe(catchError(this.handleError)),
+    ),
+    tap(() => {
+      this.isLoading = false;
+    }),
+    shareReplay(),
+  );
 
   entries$: Observable<Array<IFhirPatient | IFhirPractitioner>> = this.search$.pipe(
-    map((data) => !!data && data.entry),
+    map((data) => data.entry),
     startWith([]),
   );
 
   totalLength$ = this.search$.pipe(
-    map((data) => !!data && data.total),
+    map((data) => data.total),
     startWith(0),
   );
 
   constructor() {
     this.siteTitleService.setSiteTitle('Dashboard');
+  }
+
+  onSearch(formData: ISearchFormData): void {
+    this.searchTrigger$.next(formData);
   }
 
   private handleError(): Observable<IFhirSearchResponse<IFhirPatient | IFhirPractitioner>> {
